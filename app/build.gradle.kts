@@ -17,8 +17,8 @@ android {
         // The Kompakt runs Android 12 (API 31); nothing here needs anything newer.
         minSdk = 31
         targetSdk = 31
-        versionCode = 42
-        versionName = "0.1.41"
+        versionCode = 43
+        versionName = "0.1.42"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
@@ -115,7 +115,7 @@ dependencies {
 
     testImplementation(libs.junit)
     // Android's org.json is a stub under unit tests; the backup is JSON.
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260719")
 }
 
 // The Licenses page lists what the build actually packs: this plugin walks each variant's runtime
