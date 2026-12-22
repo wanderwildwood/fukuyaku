@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -103,16 +105,20 @@ fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
             )
-            TextMMD(
-                text = stringResource(R.string.about_disclaimer),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 10.dp),
-            )
-            TextMMD(
-                text = stringResource(R.string.about_privacy_short),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 10.dp),
-            )
+            // The words scroll and the button stays: in a wide or large phone font they are taller than
+            // the screen, and this page has no other way out.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                TextMMD(
+                    text = stringResource(R.string.about_disclaimer),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+                TextMMD(
+                    text = stringResource(R.string.about_privacy_short),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+            }
             ButtonMMD(
                 onClick = { appSettings.disclaimerSeen = true; firstRun = false },
                 modifier = Modifier.fillMaxWidth().padding(top = 14.dp).height(62.dp),
