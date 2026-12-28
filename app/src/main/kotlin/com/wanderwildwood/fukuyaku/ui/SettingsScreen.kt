@@ -131,7 +131,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                     v++
                 }
             }
-            item(key = "dark") {
+            if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SwitchRow(stringResource(R.string.settings_dark), DarkMode.on) {
                     DarkMode.set(context, it)
                 }
