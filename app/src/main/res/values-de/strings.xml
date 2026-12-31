@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Medicine</string>
+
+    <!-- Read aloud by a screen reader -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_remove_time">Diese Uhrzeit entfernen</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="save">Speichern</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="tomorrow">Morgen</string>
+
+    <!-- The three tabs under the top bar -->
+    <string name="tab_today">Heute</string>
+    <string name="tab_medicines">Medikamente</string>
+    <string name="tab_log">Protokoll</string>
+
+    <!-- ============================================================ -->
+    <!-- Today -->
+
+    <string name="today_empty">Noch keine Medikamente. Füge eines mit den Uhrzeiten der Einnahme hinzu, und zu jeder läutet eine Erinnerung.</string>
+    <string name="add_medicine">Medikament hinzufügen</string>
+    <!-- Over doses from the last two days that nobody marked taken or skipped -->
+    <string name="today_earlier">Nicht markiert</string>
+    <!-- %1$s is today's date, e.g. "Tue 6 Oct" -->
+    <string name="today_heading">Heute, %1$s</string>
+    <string name="today_none">Heute steht nichts an.</string>
+    <!-- %1$s is when, e.g. "Tomorrow 08:00"; %2$s the medicine -->
+    <string name="today_next">Nächstes: %1$s, %2$s</string>
+    <string name="today_as_needed">Bei Bedarf</string>
+    <!-- %1$s is when, e.g. "Yesterday 14:20" -->
+    <string name="last_taken">Zuletzt eingenommen %1$s</string>
+    <string name="never_taken">Noch nicht eingenommen</string>
+    <string name="take_now">Jetzt eingenommen</string>
+
+    <!-- What became of a dose -->
+    <string name="status_later">Später</string>
+    <!-- %1$s is when it was taken -->
+    <string name="status_taken_at">Eingenommen %1$s</string>
+    <string name="status_taken_as_needed">Eingenommen</string>
+    <string name="status_skipped">Übersprungen</string>
+    <string name="status_not_marked">Nicht markiert</string>
+    <!-- The app could not ring for it: it was stopped, or the phone was off -->
+    <string name="status_not_marked_no_reminder">Nicht markiert · keine Erinnerung geläutet</string>
+    <!-- %1$s is when the reminder rang, well after the dose was due -->
+    <string name="status_not_marked_late">Nicht markiert · die Erinnerung läutete spät, %1$s</string>
+    <!-- %1$s is a time -->
+    <string name="status_rings_again">Nicht markiert · läutet erneut um %1$s</string>
+
+    <!-- A dose pressed -->
+    <!-- %1$s is when, e.g. "08:00" or "Yesterday 20:00" -->
+    <string name="due_at">Fällig %1$s</string>
+    <string name="take_early">Jetzt eingenommen, vor der Zeit</string>
+    <!-- %1$s is the time it was due -->
+    <string name="taken_then">Eingenommen um %1$s</string>
+    <string name="taken_now">Gerade eingenommen</string>
+    <!-- Opens a day and a time to say when it was taken, for a dose marked later -->
+    <string name="taken_other">Zu einer anderen Zeit eingenommen</string>
+    <string name="taken_when">Wann wurde es eingenommen?</string>
+    <!-- The day and time chosen have not come yet -->
+    <string name="taken_ahead">Diese Zeit ist noch nicht gekommen.</string>
+    <string name="unmark">Doch nicht markiert</string>
+    <string name="mark_skipped">Doch übersprungen</string>
+    <string name="remove_from_log">Aus dem Protokoll entfernen</string>
+    <string name="open_medicine">Medikament öffnen</string>
+
+    <!-- ============================================================ -->
+    <!-- Setup: only shown while something stands between a reminder and the person -->
+
+    <string name="setup_duraspeed">Ein Schritt, damit Erinnerungen läuten: Die DuraSpeed-Einstellung des Telefons kann Medicine beenden und damit seine Erinnerungen. Öffne DuraSpeed, tippe auf Öffnen und schalte Medicine ein.</string>
+    <string name="setup_duraspeed_open">DuraSpeed öffnen</string>
+    <string name="setup_duraspeed_done">Ist eingeschaltet</string>
+    <string name="setup_notifications">Benachrichtigungen sind für Medicine aus, daher können Erinnerungen nicht erscheinen.</string>
+    <string name="setup_turn_on">Einschalten</string>
+    <string name="setup_exact">Medicine darf keine Alarme stellen, daher kann eine Erinnerung bis zu eine Stunde zu spät kommen.</string>
+    <string name="setup_allow">Alarme erlauben</string>
+    <string name="setup_full_screen">Medicine darf nicht den ganzen Bildschirm füllen, daher erscheint eine Erinnerung nur als Benachrichtigung und weckt das Telefon nicht.</string>
+    <string name="setup_allow_full_screen">Vollbild erlauben</string>
+    <!-- %1$s is when, e.g. "14:02" or "Yesterday 14:02" -->
+    <string name="setup_stopped">Medicine wurde beendet (%1$s), und bis es wieder geöffnet wurde, konnte keine Erinnerung läuten. Alles, was in dieser Zeit fällig war, steht im Protokoll als nicht markiert.</string>
+    <string name="setup_understood">Verstanden</string>
+    <string name="setup_cannot_open">Dieses Telefon hat dafür keine Einstellungsseite.</string>
+
+    <!-- ============================================================ -->
+    <!-- Medicines -->
+
+    <string name="when_needed">Bei Bedarf</string>
+    <!-- %1$s is a list of times -->
+    <string name="summary_every_day">Jeden Tag um %1$s</string>
+    <!-- %1$s is a list of days, %2$s a list of times -->
+    <string name="summary_on_days">%1$s um %2$s</string>
+    <!-- %1$s is a number of days, %2$s a list of times -->
+    <string name="summary_every_n_days">Alle %1$s Tage um %2$s</string>
+    <!-- %1$s is a number of hours, %2$s the first dose's time -->
+    <string name="summary_every_hours">Alle %1$s Stunden, ab %2$s</string>
+    <!-- %1$s is the schedule -->
+    <string name="paused_then">Pausiert · %1$s</string>
+    <!-- %1$s is what is left, e.g. "5 left · about 2 days" -->
+    <string name="refill_soon">Bald nachfüllen · %1$s</string>
+    <plurals name="left">
+        <item quantity="one">%1$s übrig</item>
+        <item quantity="other">%1$s übrig</item>
+    </plurals>
+    <plurals name="about_days">
+        <item quantity="one">etwa %1$s Tag</item>
+        <item quantity="other">etwa %1$s Tage</item>
+    </plurals>
+
+    <!-- ============================================================ -->
+    <!-- A medicine's page -->
+
+    <string name="edit_new_title">Neues Medikament</string>
+    <string name="edit_name">Name</string>
+    <string name="edit_name_hint">Wie auf der Packung</string>
+    <string name="edit_amount">Wie viel</string>
+    <string name="edit_amount_hint">1 Tablette, 5 ml, 500 mg</string>
+    <string name="edit_when">Wann</string>
+    <string name="edit_kind_times">Zu festen Uhrzeiten</string>
+    <string name="edit_kind_hours">Alle paar Stunden</string>
+    <string name="edit_kind_needed">Nur bei Bedarf</string>
+    <string name="edit_times">Uhrzeiten</string>
+    <string name="edit_add_time">Uhrzeit hinzufügen</string>
+    <string name="edit_days">Tage</string>
+    <string name="edit_days_every">Jeden Tag</string>
+    <string name="edit_days_week">An einigen Wochentagen</string>
+    <string name="edit_days_every_n">Alle paar Tage</string>
+    <string name="edit_every_n">Alle wie vielen Tage</string>
+    <string name="edit_starting">Beginnend</string>
+    <string name="edit_hours">Alle wie vielen Stunden</string>
+    <string name="edit_first_dose">Erste Dosis um</string>
+    <string name="edit_hours_note">Nach der Uhr gerechnet: In der Nacht der Zeitumstellung ist ein Abstand eine Stunde länger oder kürzer.</string>
+    <string name="edit_needed_note">Keine Erinnerungen. Tippe es auf dem ersten Bildschirm an, um eine Einnahme festzuhalten, wenn sie erfolgt.</string>
+    <string name="edit_supply">Was noch da ist</string>
+    <string name="edit_counting">Restbestand zählen</string>
+    <string name="edit_left">Jetzt übrig</string>
+    <string name="edit_per_dose">Jede Dosis verbraucht</string>
+    <string name="edit_warn_at">Bescheid geben, wenn so viele übrig sind</string>
+    <string name="edit_warn_hint">Leer lassen für nie</string>
+    <!-- %1$s is a number of days, %2$s the day they run out -->
+    <plurals name="lasts_about">
+        <item quantity="one">Bei diesem Plan reicht das etwa %1$s Tag, bis %2$s. Eine Schätzung, keine Zählung.</item>
+        <item quantity="other">Bei diesem Plan reicht das etwa %1$s Tage, bis %2$s. Eine Schätzung, keine Zählung.</item>
+    </plurals>
+    <string name="refill_to_calendar">Nachfülltermin in den Kalender eintragen</string>
+    <!-- %1$s is the medicine -->
+    <string name="refill_event_title">%1$s nachfüllen</string>
+    <!-- %1$s is a number, %2$s the day it was counted -->
+    <plurals name="refill_event_text">
+        <item quantity="one">%1$s übrig am %2$s.</item>
+        <item quantity="other">%1$s übrig am %2$s.</item>
+    </plurals>
+    <string name="edit_pharmacy">Apotheke</string>
+    <string name="edit_pharmacy_name">Name</string>
+    <string name="edit_pharmacy_number">Telefonnummer</string>
+    <string name="pharmacy_choose">Aus Kontakten wählen</string>
+    <string name="pharmacy_call">Anrufen</string>
+    <string name="pharmacy_text">Textnachricht</string>
+    <string name="pharmacy_open_contact">In Kontakten öffnen</string>
+    <!-- Put into a new text message to the pharmacy; %1$s is the medicine -->
+    <string name="pharmacy_text_body">Nachfüllen: %1$s</string>
+    <string name="pharmacy_unreadable">Dieser Kontakt konnte nicht gelesen werden. Gib Name und Nummer stattdessen von Hand ein.</string>
+    <!-- A pharmacy sent from Contacts: which medicines it is for -->
+    <string name="set_from">Angefragt von %1$s.</string>
+    <string name="set_from_unknown">Angefragt von einer App, die ihren Namen nicht genannt hat.</string>
+    <string name="set_unknown">Von hier aus kann nichts festgelegt werden, weil die anfragende App nicht bekannt ist. Frag in der anderen App erneut an.</string>
+    <string name="pharmacy_set_ask">Diese Apotheke für die hier angehakten Medikamente festlegen?</string>
+    <string name="pharmacy_set_none">Es sind noch keine Medikamente eingerichtet. Füge zuerst eines hinzu; auf seiner Seite kannst du diese Apotheke aus Kontakten wählen.</string>
+    <string name="pharmacy_set_yes">Apotheke festlegen</string>
+    <plurals name="pharmacy_set_done">
+        <item quantity="one">Apotheke für %1$d Medikament festgelegt</item>
+        <item quantity="other">Apotheke für %1$d Medikamente festgelegt</item>
+    </plurals>
+    <!-- Who prescribed a medicine; optional, like the pharmacy -->
+    <string name="edit_doctor">Arzt</string>
+    <!-- Put into a new text message to the doctor; %1$s is the medicine -->
+    <string name="doctor_text_body">Wegen %1$s:</string>
+    <!-- A doctor sent from Contacts: which medicines they prescribed -->
+    <string name="doctor_set_ask">Diesen Arzt für die hier angehakten Medikamente festlegen?</string>
+    <string name="doctor_set_none">Es sind noch keine Medikamente eingerichtet. Füge zuerst eines hinzu; auf seiner Seite kannst du diesen Arzt aus Kontakten wählen.</string>
+    <string name="doctor_set_yes">Arzt festlegen</string>
+    <plurals name="doctor_set_done">
+        <item quantity="one">Arzt für %1$d Medikament festgelegt</item>
+        <item quantity="other">Arzt für %1$d Medikamente festgelegt</item>
+    </plurals>
+    <string name="edit_notes">Notizen</string>
+    <string name="edit_notes_label">Wird bei jeder Erinnerung angezeigt</string>
+    <string name="edit_notes_hint">Zum Beispiel zu den Mahlzeiten</string>
+    <string name="edit_paused">Pausiert</string>
+    <string name="edit_paused_note">Keine Erinnerungen, solange pausiert ist. Für diese Zeit wird nichts ins Protokoll geschrieben.</string>
+    <string name="edit_delete">Dieses Medikament löschen</string>
+    <string name="edit_delete_armed">Löschen — das Protokoll behält seine Dosen; noch einmal tippen</string>
+    <string name="edit_needs_name">Es braucht einen Namen.</string>
+    <string name="edit_needs_time">Es braucht mindestens eine Uhrzeit.</string>
+    <string name="edit_needs_day">Es braucht mindestens einen Tag.</string>
+    <string name="edit_needs_every_n">„Alle wie vielen Tage“ braucht eine Zahl von 1 bis 365.</string>
+    <string name="edit_needs_hours">„Alle wie vielen Stunden“ braucht eine Zahl von 1 bis 168.</string>
+    <string name="edit_needs_left">Der Restbestand braucht eine Zahl.</string>
+    <string name="edit_needs_per_dose">Jede Dosis muss mindestens 1 verbrauchen.</string>
+    <string name="edit_back_again">Zurück verlässt die Seite, ohne zu speichern.</string>
+
+    <string name="refill_copy_date">Nachfülltermin kopieren</string>
+    <string name="refill_date_copied">Der Nachfülltermin ist kopiert. Füge ihn in eine Notiz oder einen Kalender ein.</string>
+    <string name="datebook_failed">Datebook konnte nicht geöffnet werden. Der Nachfülltermin wurde stattdessen kopiert.</string>
+    <string name="no_contacts">Auf diesem Telefon gibt es keine Kontakte-App, aus der gewählt werden kann.</string>
+    <string name="no_dialer">Auf diesem Telefon gibt es nichts zum Telefonieren.</string>
+    <string name="no_messaging">Auf diesem Telefon gibt es nichts zum Versenden von Textnachrichten.</string>
+
+    <!-- ============================================================ -->
+    <!-- The log -->
+
+    <string name="log_empty">Noch nichts im Protokoll. Dosen kommen hinein, wenn sie fällig werden und wenn sie markiert werden.</string>
+    <!-- %1$s doses taken, out of %2$s due -->
+    <string name="log_week">Letzte 7 Tage: %1$s von %2$s eingenommen</string>
+    <string name="log_month">Letzte 30 Tage: %1$s von %2$s eingenommen</string>
+    <plurals name="log_skipped">
+        <item quantity="one">%1$s übersprungen</item>
+        <item quantity="other">%1$s übersprungen</item>
+    </plurals>
+    <plurals name="log_not_marked">
+        <item quantity="one">%1$s nicht markiert</item>
+        <item quantity="other">%1$s nicht markiert</item>
+    </plurals>
+    <plurals name="log_as_needed_week">
+        <item quantity="one">%1$s Mal in den letzten 7 Tagen eingenommen</item>
+        <item quantity="other">%1$s Mal in den letzten 7 Tagen eingenommen</item>
+    </plurals>
+    <string name="log_share">Als Text teilen</string>
+    <string name="log_save_csv">Als CSV speichern</string>
+    <string name="log_saved">Gespeichert.</string>
+    <string name="log_not_saved">Die Datei konnte nicht geschrieben werden.</string>
+    <!-- The first line of a shared log, and its subject -->
+    <string name="export_title">Medikamentenprotokoll</string>
+    <!-- Heading in the shared log over each medicine's doctor -->
+    <string name="export_doctors">Ärzte</string>
+
+    <!-- ============================================================ -->
+    <!-- Reminders -->
+
+    <string name="channel_doses">Erinnerungen</string>
+    <string name="channel_doses_about">Ein Medikament wird fällig</string>
+    <string name="channel_refills">Nachfüllungen</string>
+    <!-- %1$s is when, e.g. "08:00" or "Yesterday 20:00" -->
+    <string name="notify_due">Fällig %1$s</string>
+    <!-- On a lock screen set to hide what notifications say -->
+    <string name="notify_public_title">Ein Medikament ist fällig</string>
+    <string name="action_taken">Eingenommen</string>
+    <string name="action_skip">Überspringen</string>
+    <!-- %1$s is a number of minutes -->
+    <string name="action_snooze">%1$d min schlummern</string>
+    <string name="action_snooze_all">Alle schlummern, %1$d min</string>
+    <string name="ringing_title">Medicine</string>
+    <string name="ringing_none">Jetzt läutet nichts.</string>
+    <string name="ringing_later">Später beantworten</string>
+    <!-- %1$s is a medicine -->
+    <string name="refill_title">%1$s geht zur Neige</string>
+    <plurals name="refill_left">
+        <item quantity="one">%1$s übrig, laut Zählung.</item>
+        <item quantity="other">%1$s übrig, laut Zählung.</item>
+    </plurals>
+    <string name="test_title">Eine Test-Erinnerung</string>
+    <!-- %1$s is when it was meant to ring, %2$s when it did -->
+    <string name="test_text">Geplant für %1$s, geläutet um %2$s. Eine echte Erinnerung läutet genauso.</string>
+    <string name="test_screen">So sieht eine Erinnerung aus, wenn das Telefon gesperrt ist. Die Schaltflächen bei einer echten markieren die Dosis.</string>
+
+    <!-- Another app asking for the medicine list. %1$s is that app's name -->
+    <string name="cd_hour">Stunde</string>
+    <string name="cd_minute">Minute</string>
+    <string name="share_title">Medikamente teilen</string>
+    <string name="share_ask">Diese mit %1$s teilen?</string>
+    <string name="share_ask_unknown">Von hier aus kann diese Liste niemand empfangen, daher wird nichts geteilt. Frag in der anderen App danach.</string>
+    <string name="share_none">Es sind keine Medikamente eingerichtet, daher gibt es nichts zu teilen.</string>
+    <string name="share_yes">Teilen</string>
+    <string name="share_no">Nicht teilen</string>
+
+    <!-- Glance's lock-screen panel; %1$s is the medicine -->
+    <string name="glance_not_marked">%1$s, nicht markiert</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_snooze">Schlummern für</string>
+    <string name="settings_again">Wenn eine Dosis nicht markiert wird</string>
+    <string name="settings_again_never">Nur einmal läuten</string>
+    <!-- %1$s is a length of time, e.g. "30 minutes" -->
+    <string name="settings_again_after">Nach %1$s erneut läuten, bis zu 3 Mal</string>
+    <string name="settings_full_screen">Bildschirm füllen, wenn eine Erinnerung läutet</string>
+    <!-- The system's alarm bell, at the top of the screen and over the home screen's clock -->
+    <string name="settings_alarm_clock">Nächste Dosis als Wecker anzeigen</string>
+    <string name="settings_alarm_clock_note">Androids Weckersymbol erscheint oben auf dem Bildschirm bis zur nächsten Dosis. Wenn aus, läuten Dosen trotzdem pünktlich, nur ohne das Symbol.</string>
+    <string name="settings_sound">Ton und Vibration</string>
+    <string name="settings_glance">Nächste Dosis auf dem Sperrbildschirm</string>
+    <string name="settings_glance_note">Wird von Glance angezeigt, wenn es installiert ist. Es nennt Medikamentennamen jedem, der das Telefon in die Hand nimmt.</string>
+    <string name="settings_test">Erinnerung ausprobieren</string>
+    <string name="settings_test_note">Sie läutet in einer Minute, wie eine Dosis</string>
+    <!-- %1$s is a time -->
+    <string name="settings_test_set">Läutet um %1$s</string>
+    <string name="settings_backup_heading">Sicherung</string>
+    <string name="settings_save_backup">Sicherung speichern</string>
+    <string name="settings_save_backup_note">Speichert deine Medikamente mit ihren Plänen, Ärzten, Apotheken und Notizen, das ganze Protokoll und die Auswahl auf dieser Seite in einer Datei, die du wählst. Nicht gespeichert: der Erinnerungston und die bereits ausgeblendeten Hinweise.</string>
+    <string name="settings_restore">Aus einer Sicherung wiederherstellen</string>
+    <string name="settings_restore_armed">Wiederherstellen — deine Medikamente und das Protokoll werden durch die der Datei ersetzt; noch einmal tippen, um sie zu wählen</string>
+    <string name="backup_saved">Sicherung gespeichert.</string>
+    <string name="backup_not_saved">Die Sicherung konnte nicht geschrieben werden.</string>
+    <string name="restore_done">Wiederhergestellt. %1$d Medikamente und %2$d Dosen.</string>
+    <string name="restore_not_ours">Diese Datei ist keine Sicherung aus dieser App. Nichts wurde geändert.</string>
+    <string name="restore_newer">Diese Sicherung stammt aus einer neueren Version dieser App. Aktualisiere die App und versuch es erneut. Nichts wurde geändert.</string>
+    <string name="restore_damaged">Diese Sicherung ist beschädigt und wurde daher nicht verwendet. Nichts wurde geändert.</string>
+    <string name="restore_unreadable">Diese Datei konnte nicht gelesen werden. Nichts wurde geändert.</string>
+    <string name="settings_clear_log">Protokoll leeren</string>
+    <string name="settings_clear_log_armed">Leeren — alle Dosen bis jetzt verschwinden; noch einmal tippen</string>
+    <plurals name="minutes">
+        <item quantity="one">%1$s Minute</item>
+        <item quantity="other">%1$s Minuten</item>
+    </plurals>
+
+    <!-- ============================================================ -->
+    <!-- About -->
+
+    <!-- %1$s is the version -->
+    <string name="about_title">Medicine %1$s</string>
+    <string name="about_what">Erinnerungen und ein Protokoll der Einnahmen. Die App hat keine Internetberechtigung. Sie erinnert und berät nicht; was wann zu nehmen ist, sagt ein Arzt oder Apotheker.</string>
+    <string name="about_privacy_head">Datenschutz</string>
+    <string name="about_privacy">Alles, was du in diese App eingibst, bleibt auf diesem Telefon. Sie hat keinen Internetzugang, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. Es gibt keine Werbung, keine Analyse und kein Tracking. Deine Medikamente und das Protokoll werden nur geteilt, wenn eine andere App danach fragt und du auf „Teilen“ tippst, oder wenn du „Als Text teilen“, „Als CSV speichern“ oder „Sicherung speichern“ wählst, und dann nur mit der App oder dem Ordner, den du auswählst. „Anrufen“ und „Textnachricht“ öffnen die Apps des Telefons mit der Nummer der Apotheke oder des Arztes, und „Nachfülltermin in den Kalender eintragen“ öffnet Datebook mit dem Termin; gesendet wird nichts, bis du es dort sendest. Wenn du „Nächste Dosis auf dem Sperrbildschirm“ einschaltest, werden Medikamentennamen und Uhrzeiten auf dem Sperrbildschirm für jeden angezeigt, der das Telefon in der Hand hält. Die Benachrichtigung einer Erinnerung folgt der Sperrbildschirm-Einstellung des Telefons, aber solange „Bildschirm füllen, wenn eine Erinnerung läutet“ an ist, zeigt der Erinnerungsbildschirm Name, Menge und Notizen des Medikaments über dem Sperrbildschirm. „Lamas füttern“ in Über öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du sie drückst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_head">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne Gewähr: Nutzung auf eigene Gefahr. Eine Spende über „Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <string name="about_disclaimer_head">Medizinischer Haftungsausschluss</string>
+    <string name="about_disclaimer">Diese App ist eine Hilfe zur Aufzeichnung, kein medizinischer Rat. Sie stellt keine Diagnosen, behandelt nicht und ersetzt keinen Arzt oder Apotheker. Prüfe Dosen und Termine mit ihnen.</string>
+    <string name="about_licence">GNU General Public License v3</string>
+    <string name="about_licences">Lizenzen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_licence">Medicine ist freie Software: GPL-3.0-only, Urheberrecht wander wildwood. Worauf es aufbaut, behält seine eigenen Lizenzen, unten aufgeführt.</string>
+    <string name="first_run_title">Bevor du beginnst</string>
+    <string name="about_privacy_short">Alles, was du in diese App eingibst, bleibt auf diesem Telefon, und die App hat keinen Internetzugang. Datenschutz, Bedingungen und Lizenzen stehen unter Über.</string>
+    <string name="first_run_ok">Verstanden</string>
+    <string name="about_feed_the_llamas">Lamas füttern</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="about_no_browser">Auf diesem Telefon gibt es keinen Browser, um das zu öffnen.</string>
+    <string name="about_close">Schließen</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird gemacht von wander wildwood, einer unabhängigen Entwicklerin: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, solange du es nicht selbst irgendwohin sendest, und bei der Entwicklerin kommt nichts an.</string>
+    <string name="privacy_contact_title">Wie du uns erreichst</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, wegen deiner Daten oder wegen allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzaufsicht beschweren. Da die App alles nur auf deinem Telefon speichert, kannst du das meiste selbst tun: ein Medikament in der App bearbeiten oder löschen, eine Dosis aus dem Protokoll nehmen oder in den Einstellungen das ganze Protokoll leeren, mit „Sicherung speichern“ eine Kopie von allem speichern, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App liefert der Entwicklerin keine personenbezogenen Daten, daher braucht sie dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher der Autorin, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
