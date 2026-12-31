@@ -14,7 +14,7 @@ Reminders for medicines, and a log of what was taken. For the [Mudita Kompakt](h
 - **Schedules:** set times, certain days, every few hours, or only when needed.
 - **Missed doses:** ring again, and every dose that comes due is logged.
 - **Supply:** count what is left, then call or text the pharmacy.
-- **The log:** the last 7 and 30 days, to share as text or save as CSV.
+- **The log:** every dose by day; the last 7 and 30 days, to share as text or save as CSV, are one press away.
 - **Backup:** save everything to a file and restore it.
 - **Other apps:** next dose on Glance, refills in Datebook, contacts from Connections.
 

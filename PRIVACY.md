@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 29 December 2026.
+Last updated 31 December 2026.
 
 Medicine keeps your medicines and the log of what was taken on the phone, and has no way to
 reach the network.
@@ -40,7 +40,7 @@ the medicines.
 
 ## What leaves the app, and only when you ask
 
-- **Share as text** and **Save as CSV**, on the Log tab, hand the log to an app or a folder you
+- **Share as text** and **Save as CSV**, under **Summary and sharing** on the Log tab, hand the log to an app or a folder you
   choose.
 - **Call** and **Text**, on a medicine's page, open the phone's dialer or messaging app with
   the pharmacy's or the doctor's number filled in; **Put the refill in the calendar** opens Datebook's editor, and no

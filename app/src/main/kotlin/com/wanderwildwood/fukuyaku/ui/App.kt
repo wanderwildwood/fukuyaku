@@ -29,7 +29,7 @@ import com.wanderwildwood.fukuyaku.R
 
 /**
  * The whole app: three tabs (today, the medicines, the log), with a medicine's page and the
- * settings opening over them. A medicine being edited is [NEW] when it is a new one.
+ * settings and the log's summary opening over them. A medicine being edited is [NEW] when it is a new one.
  */
 @Composable
 fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
@@ -37,6 +37,7 @@ fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var settings by rememberSaveable { mutableStateOf(false) }
     var about by rememberSaveable { mutableStateOf(false) }
+    var summary by rememberSaveable { mutableStateOf(false) }
 
     // Where a refill notice or a calendar event asked to go while a medicine's page was open:
     // that page is left first, as Back leaves it (saved, or asked about when it cannot be),
@@ -58,6 +59,7 @@ fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
     LaunchedEffect(opening) {
         if (opening != null) {
             settings = false
+            summary = false
             val target = if (com.wanderwildwood.fukuyaku.data.Store.get(context).medicine(opening) != null) opening else LIST
             val open = editing
             if (open != null && open != target) {
@@ -82,6 +84,7 @@ fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
             leave = leaves,
         )
         settings -> SettingsScreen(onBack = { settings = false }, onAbout = { about = true })
+        summary -> SummaryScreen(onBack = { summary = false })
         else -> {
             BackHandler(enabled = tab != 0) { tab = 0 }
             MainScreen(
@@ -89,6 +92,7 @@ fun MedicineApp(opening: Long?, onOpened: () -> Unit) {
                 onTab = { tab = it },
                 onEdit = { editing = it },
                 onSettings = { settings = true },
+                onSummary = { summary = true },
             )
         }
     }
@@ -138,6 +142,7 @@ private fun MainScreen(
     onTab: (Int) -> Unit,
     onEdit: (Long) -> Unit,
     onSettings: () -> Unit,
+    onSummary: () -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -159,7 +164,7 @@ private fun MainScreen(
             when (tab) {
                 0 -> TodayScreen(onAdd = { onEdit(NEW) }, onEdit = onEdit)
                 1 -> MedicinesScreen(onAdd = { onEdit(NEW) }, onEdit = onEdit)
-                else -> LogScreen()
+                else -> LogScreen(onSummary = onSummary)
             }
         }
     }
