@@ -53,12 +53,19 @@ import java.time.ZoneOffset
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TimeDialog(initial: LocalTime, onPick: (LocalTime) -> Unit, onDismiss: () -> Unit) {
+fun TimeDialog(initial: LocalTime, onPick: (LocalTime) -> Unit, onDismiss: () -> Unit, onRemove: (() -> Unit)? = null) {
     var hour by remember { mutableStateOf(initial.hour) }
     var minute by remember { mutableStateOf(initial.minute) }
     EInkDialog(onDismiss = onDismiss) {
         TimeBoxes(hour, minute, { h, m -> hour = h; minute = m })
         Spacer(Modifier.height(8.dp))
+        if (onRemove != null) {
+            DialogButton(stringResource(R.string.edit_remove_time)) {
+                onRemove()
+                onDismiss()
+            }
+            Spacer(Modifier.height(8.dp))
+        }
         DialogButtons(onCancel = onDismiss, onOk = {
             onPick(LocalTime.of(hour, minute))
             onDismiss()

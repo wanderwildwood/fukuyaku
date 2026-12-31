@@ -22,10 +22,10 @@ ships with.
 - **Rings at the time a dose is due**, as an alarm clock does, and gets through Do Not
   Disturb wherever alarms are let through. With the screen off the reminder fills the screen
   over the lock screen, in large type, with the medicine's name and notes under it, which
-  anyone holding the phone can read. **Fill the screen when a reminder rings** in Settings,
+  anyone holding the phone can read. **Fill the screen when a reminder rings** in Settings → Screen and lock screen,
   switched off, keeps a reminder to its notification.
-- **At set times** on every day, on some days of the week, or every few days; **every few
-  hours** from a first dose; or **only when needed**, written down with one press when it is
+- **Set times** on every day, on some days of the week, or every few days; **hours
+  apart**, counted from a first dose; or **as needed**, written down with one press when it is
   taken.
 - **Rings again** if a dose is not marked: after 30 minutes, up to three times, unless the next
   dose is due first. The wait can be 15, 30 or 60 minutes, or ringing again switched off.
@@ -62,7 +62,7 @@ DuraSpeed stops the app again later, the step comes back.
 - **Nothing leaves the phone.** The app has no internet permission. See [PRIVACY.md](../PRIVACY.md).
 - **The phone's alarm icon shows the next reminder**, as it does for an alarm clock: that is the
   kind of alarm that rings on time whatever the phone is saving power for. To hide the bell,
-  switch off **Show the next dose as an alarm** in Settings; doses still ring on time.
+  switch off **Show the next dose as an alarm** in Settings → Screen and lock screen; doses still ring on time.
 - **After the phone restarts**, reminders start again once the phone is unlocked; anything due
   before then is in the log, and the newest one rings.
 - **Times are clock times**, in whichever time zone the phone is in: 08:00 stays 08:00 across a
@@ -72,8 +72,8 @@ DuraSpeed stops the app again later, the step comes back.
 ## With the other apps
 
 - **Glance** ([hitome](https://github.com/wanderwildwood/hitome)) can show the next dose, and
-  any dose not marked, on the lock screen. It is off until **Settings → Next dose on the lock
-  screen** is turned on, because it names medicines to anyone who picks up the phone.
+  any dose not marked, on the lock screen. It is off until **Settings → Screen and lock screen → Next dose
+  on the lock screen** is turned on, because it names medicines to anyone who picks up the phone.
 - **Datebook** ([koyomi](https://github.com/wanderwildwood/koyomi)), and only Datebook,
   opens with the refill filled in: the button is there when Datebook is installed, and no
   other calendar app is handed the event. The refill event then has **Open in

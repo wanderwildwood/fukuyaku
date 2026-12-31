@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -172,6 +173,7 @@ fun Field(
     phone: Boolean = false,
     singleLine: Boolean = true,
     words: Boolean = true,
+    large: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().padding(vertical = 6.dp)) {
@@ -180,6 +182,7 @@ fun Field(
             value = value,
             onValueChange = onValue,
             singleLine = singleLine,
+            textStyle = if (large) MaterialTheme.typography.titleLarge else LocalTextStyle.current,
             placeholder = hint?.let { { TextMMD(text = it, style = MaterialTheme.typography.labelSmall) } },
             keyboardOptions = KeyboardOptions(
                 capitalization = if (words && !number && !phone) KeyboardCapitalization.Sentences else KeyboardCapitalization.None,

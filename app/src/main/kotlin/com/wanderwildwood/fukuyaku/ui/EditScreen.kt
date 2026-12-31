@@ -11,10 +11,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +31,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +43,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -62,8 +65,9 @@ import java.time.LocalTime
 import java.time.ZoneId
 
 /**
- * A medicine's page, new or existing: its name, when it is taken, what is left of it, its
- * pharmacy, its doctor, notes. Back saves it, as Save does. When it cannot be saved yet the page says
+ * A medicine's page, new or existing: its name, how much and when it is taken in the page; the
+ * days, what is left, its pharmacy, its doctor and notes each behind a row of their own, where
+ * Back returns to the form. Back on the form saves it, as Save does. When it cannot be saved yet the page says
  * why, and a second Back within six seconds leaves without saving.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,6 +91,8 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
     var pickHoursFrom by remember { mutableStateOf(false) }
     var pickFrom by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    // Which of the rows' own pages is up; empty for the form itself.
+    var part by rememberSaveable(id) { mutableStateOf("") }
     // Counts failed saves, so the page scrolls up to the reason each time, even from the foot.
     var refused by remember { mutableIntStateOf(0) }
     LaunchedEffect(refused) {
@@ -155,7 +161,12 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
             else -> leaving = true
         }
     }
-    BackHandler { back() }
+    fun show(p: String) {
+        letGo()
+        leaving = false
+        part = p
+    }
+    BackHandler { if (part.isEmpty()) back() else show("") }
     // Another medicine asked for from outside (a refill notice, a calendar event): this page is
     // left as Back leaves it. Only a new ask counts, not one made before this page opened.
     // An ask from outside never takes the leave-without-saving path, however often it comes:
@@ -167,7 +178,11 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
             when {
                 d == start -> onDone()
                 save() -> onDone()
-                else -> leaving = true
+                else -> {
+                    // The reason is shown on the form, so that is what comes up.
+                    part = ""
+                    leaving = true
+                }
             }
         }
     }
@@ -216,13 +231,141 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBarMMD(
-                title = { TextMMD(text = original?.name ?: stringResource(R.string.edit_new_title)) },
-                navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back)) { back() } },
+                title = {
+                    TextMMD(
+                        text = when (part) {
+                            DAYS -> stringResource(R.string.edit_days)
+                            SUPPLY -> stringResource(R.string.edit_supply)
+                            PHARMACY -> stringResource(R.string.edit_pharmacy)
+                            DOCTOR -> stringResource(R.string.edit_doctor)
+                            NOTES -> stringResource(R.string.edit_notes)
+                            else -> original?.name ?: stringResource(R.string.edit_new_title)
+                        },
+                    )
+                },
+                navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back)) { if (part.isEmpty()) back() else show("") } },
             )
         },
         bottomBar = { notice?.let { NoticeLine(it) { notice = null } } },
     ) { padding ->
-        PagedColumn(modifier = Modifier.padding(padding).fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp), showCutRow = true) {
+        val page = Modifier.padding(padding).fillMaxSize()
+        val margins = PaddingValues(start = 20.dp, end = 12.dp)
+        if (part.isNotEmpty()) key(part) {
+            PagedColumn(modifier = page, contentPadding = margins, showCutRow = true) {
+                when (part) {
+                    DAYS -> {
+                        item(key = "d1") { ChoiceRow(stringResource(R.string.edit_days_every), d.dayKind == DayKind.EVERY) { d = d.copy(dayKind = DayKind.EVERY) } }
+                        item(key = "d2") { ChoiceRow(stringResource(R.string.edit_days_week), d.dayKind == DayKind.WEEK) { d = d.copy(dayKind = DayKind.WEEK) } }
+                        if (d.dayKind == DayKind.WEEK) {
+                            item(key = "week") { WeekPicker(d.week) { d = d.copy(week = it) } }
+                        }
+                        item(key = "d3") { ChoiceRow(stringResource(R.string.edit_days_every_n), d.dayKind == DayKind.EVERY_N) { d = d.copy(dayKind = DayKind.EVERY_N) } }
+                        if (d.dayKind == DayKind.EVERY_N) {
+                            item(key = "every n") {
+                                Field(stringResource(R.string.edit_every_n), d.everyN, { d = d.copy(everyN = it.filter(Char::isDigit).take(3)) }, number = true)
+                            }
+                            item(key = "from") {
+                                SettingRow(stringResource(R.string.edit_starting), Times.day(context, d.from)) { letGo(); pickFrom = true }
+                            }
+                        }
+                    }
+                    SUPPLY -> {
+                        item(key = "counting") {
+                            SwitchRow(stringResource(R.string.edit_counting), d.counting) { d = d.copy(counting = it) }
+                        }
+                        if (d.counting) {
+                            item(key = "left") {
+                                Field(stringResource(R.string.edit_left), d.left, { d = d.copy(left = it.filter(Char::isDigit).take(5)) }, number = true)
+                            }
+                            item(key = "per dose") {
+                                Field(stringResource(R.string.edit_per_dose), d.perDose, { d = d.copy(perDose = it.filter(Char::isDigit).take(3)) }, number = true)
+                            }
+                            item(key = "warn") {
+                                Field(stringResource(R.string.edit_warn_at), d.warnAt, { d = d.copy(warnAt = it.filter(Char::isDigit).take(5)) }, number = true, hint = stringResource(R.string.edit_warn_hint))
+                            }
+                            val counted = if (d.problem() == null) d.toMedicine(base()) else null
+                            val days = counted?.let { Plan.daysLeft(it) }
+                            if (counted != null && days != null) {
+                                item(key = "lasts") {
+                                    Column(Modifier.padding(vertical = 8.dp)) {
+                                        TextMMD(
+                                            text = context.resources.getQuantityString(R.plurals.lasts_about, days, days.toString(), Times.day(context, LocalDate.now().plusDays(days.toLong()))),
+                                            style = MaterialTheme.typography.labelSmall,
+                                        )
+                                        Spacer(Modifier.height(8.dp))
+                                        // Only to Datebook, and only while it is there: another calendar app
+                                        // may crash on the event in its own process, out of our reach.
+                                        if (datebook) OutlinedButtonMMD(
+                                            onClick = {
+                                                // Nothing in this hand-off may take the page down: every step is
+                                                // caught, the form is saved first, and if Datebook does not open
+                                                // it is said so in words with the date copied instead.
+                                                val on = LocalDate.now().plusDays(maxOf(0, days - 3).toLong())
+                                                val title = context.getString(R.string.refill_event_title, counted.name)
+                                                val text = context.resources.getQuantityString(R.plurals.refill_event_text, counted.left ?: 0, (counted.left ?: 0).toString(), Times.day(context, LocalDate.now()))
+                                                runCatching { save() }
+                                                val handed = runCatching {
+                                                    // A plain timed event, 09:00 for half an hour.
+                                                    val begin = on.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                                                    // The medicine's number, saved just above, so the event can lead back to it.
+                                                    val linked = original?.id ?: savedId
+                                                    context.startActivity(
+                                                        Datebook.request()
+                                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                            .putExtra(CalendarContract.Events.TITLE, title)
+                                                            .putExtra(CalendarContract.Events.DESCRIPTION, text)
+                                                            .putExtra(CalendarContract.Events.EVENT_LOCATION, "")
+                                                            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin)
+                                                            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, begin + 30 * 60_000L)
+                                                            .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, false)
+                                                            .let { if (linked > 0) MedicineLink.put(context, it, linked) else it },
+                                                    )
+                                                }.isSuccess
+                                                if (!handed) {
+                                                    copyRefillDate(context, title, Times.day(context, on))
+                                                    notice = context.getString(R.string.datebook_failed)
+                                                }
+                                            },
+                                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                                        ) { TextMMD(text = stringResource(R.string.refill_to_calendar), style = MaterialTheme.typography.bodySmall) }
+                                        if (datebook) Spacer(Modifier.height(8.dp))
+                                        // The way that cannot fail, and the way without Datebook: the date
+                                        // is copied, to paste into a note or any calendar by hand.
+                                        OutlinedButtonMMD(
+                                            onClick = {
+                                                val on = LocalDate.now().plusDays(maxOf(0, days - 3).toLong())
+                                                copyRefillDate(context, context.getString(R.string.refill_event_title, counted.name), Times.day(context, on))
+                                                notice = context.getString(R.string.refill_date_copied)
+                                            },
+                                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                                        ) { TextMMD(text = stringResource(R.string.refill_copy_date), style = MaterialTheme.typography.bodySmall) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    PHARMACY -> whoSection(
+                        key = PHARMACY,
+                        who = Pharmacy.of(d),
+                        onChange = { d = Pharmacy.into(d, it) },
+                        onChoose = { picking = PHARMACY; choose() },
+                        textBody = { context.getString(R.string.pharmacy_text_body, d.toMedicine(base()).label) },
+                        open = ::open,
+                    )
+                    DOCTOR -> whoSection(
+                        key = DOCTOR,
+                        who = Doctor.of(d),
+                        onChange = { d = Doctor.into(d, it) },
+                        onChoose = { picking = DOCTOR; choose() },
+                        textBody = { context.getString(R.string.doctor_text_body, d.toMedicine(base()).label) },
+                        open = ::open,
+                    )
+                    NOTES -> item(key = "notes") {
+                        Field(stringResource(R.string.edit_notes_label), d.notes, { d = d.copy(notes = it) }, hint = stringResource(R.string.edit_notes_hint), singleLine = false)
+                    }
+                }
+            }
+        } else PagedColumn(modifier = page, state = listState, contentPadding = margins, showCutRow = true) {
             problem?.let { p ->
                 item(key = "problem") {
                     TextMMD(
@@ -234,59 +377,29 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
                 }
             }
             item(key = "name") {
-                Field(stringResource(R.string.edit_name), d.name, { d = d.copy(name = it); problem = null }, hint = stringResource(R.string.edit_name_hint))
+                Field(stringResource(R.string.edit_name), d.name, { d = d.copy(name = it); problem = null }, hint = stringResource(R.string.edit_name_hint), large = true)
             }
             item(key = "amount") {
                 Field(stringResource(R.string.edit_amount), d.amount, { d = d.copy(amount = it) }, hint = stringResource(R.string.edit_amount_hint), words = false)
             }
 
-            item(key = "when") { Heading(stringResource(R.string.edit_when)) }
-            item(key = "k1") { ChoiceRow(stringResource(R.string.edit_kind_times), d.kind == Kind.TIMES) { d = d.copy(kind = Kind.TIMES) } }
-            item(key = "k2") { ChoiceRow(stringResource(R.string.edit_kind_hours), d.kind == Kind.HOURS) { d = d.copy(kind = Kind.HOURS) } }
-            item(key = "k3") { ChoiceRow(stringResource(R.string.edit_kind_needed), d.kind == Kind.NEEDED) { d = d.copy(kind = Kind.NEEDED) } }
+            item(key = "when") { Heading(stringResource(R.string.edit_when), Modifier.semantics { heading() }) }
+            item(key = "kind") { KindPicker(d.kind) { d = d.copy(kind = it) } }
 
             when (d.kind) {
-                Kind.TIMES -> {
-                    item(key = "times") { Heading(stringResource(R.string.edit_times)) }
-                    d.times.forEachIndexed { i, t ->
-                        item(key = "time:$i") {
-                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                TextMMD(
-                                    text = Times.time(context, t),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    modifier = Modifier.weight(1f).clickable { letGo(); pickTime = i }.padding(vertical = 10.dp),
-                                )
-                                BarButton(Icons.Close, stringResource(R.string.cd_remove_time)) {
-                                    d = d.copy(times = d.times.filterIndexed { j, _ -> j != i })
-                                }
-                            }
-                        }
-                    }
-                    item(key = "add time") {
-                        SettingRow(stringResource(R.string.edit_add_time), null) { letGo(); pickTime = -1 }
-                    }
-                    item(key = "days") { Heading(stringResource(R.string.edit_days)) }
-                    item(key = "d1") { ChoiceRow(stringResource(R.string.edit_days_every), d.dayKind == DayKind.EVERY) { d = d.copy(dayKind = DayKind.EVERY) } }
-                    item(key = "d2") { ChoiceRow(stringResource(R.string.edit_days_week), d.dayKind == DayKind.WEEK) { d = d.copy(dayKind = DayKind.WEEK) } }
-                    if (d.dayKind == DayKind.WEEK) {
-                        item(key = "week") { WeekPicker(d.week) { d = d.copy(week = it) } }
-                    }
-                    item(key = "d3") { ChoiceRow(stringResource(R.string.edit_days_every_n), d.dayKind == DayKind.EVERY_N) { d = d.copy(dayKind = DayKind.EVERY_N) } }
-                    if (d.dayKind == DayKind.EVERY_N) {
-                        item(key = "every n") {
-                            Field(stringResource(R.string.edit_every_n), d.everyN, { d = d.copy(everyN = it.filter(Char::isDigit).take(3)) }, number = true)
-                        }
-                        item(key = "from") {
-                            SettingRow(stringResource(R.string.edit_starting), Times.day(context, d.from)) { letGo(); pickFrom = true }
-                        }
-                    }
+                Kind.TIMES -> item(key = "times") {
+                    TimeChips(
+                        times = d.times.map { Times.time(context, it) },
+                        onTime = { letGo(); pickTime = it },
+                        onAdd = { letGo(); pickTime = -1 },
+                    )
                 }
                 Kind.HOURS -> {
                     item(key = "hours") {
                         Field(stringResource(R.string.edit_hours), d.hours, { d = d.copy(hours = it.filter(Char::isDigit).take(3)) }, number = true)
                     }
                     item(key = "hours from") {
-                        SettingRow(stringResource(R.string.edit_first_dose), Times.time(context, d.hoursFrom)) { letGo(); pickHoursFrom = true }
+                        OpenRow(stringResource(R.string.edit_first_dose), Times.time(context, d.hoursFrom)) { letGo(); pickHoursFrom = true }
                     }
                     item(key = "hours note") {
                         TextMMD(text = stringResource(R.string.edit_hours_note), style = MaterialTheme.typography.labelSmall)
@@ -301,103 +414,29 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
                 }
             }
 
-            item(key = "count head") { Heading(stringResource(R.string.edit_supply)) }
-            item(key = "counting") {
-                SwitchRow(stringResource(R.string.edit_counting), d.counting) { d = d.copy(counting = it) }
-            }
-            if (d.counting) {
-                item(key = "left") {
-                    Field(stringResource(R.string.edit_left), d.left, { d = d.copy(left = it.filter(Char::isDigit).take(5)) }, number = true)
-                }
-                item(key = "per dose") {
-                    Field(stringResource(R.string.edit_per_dose), d.perDose, { d = d.copy(perDose = it.filter(Char::isDigit).take(3)) }, number = true)
-                }
-                item(key = "warn") {
-                    Field(stringResource(R.string.edit_warn_at), d.warnAt, { d = d.copy(warnAt = it.filter(Char::isDigit).take(5)) }, number = true, hint = stringResource(R.string.edit_warn_hint))
-                }
-                val counted = if (d.problem() == null) d.toMedicine(base()) else null
-                val days = counted?.let { Plan.daysLeft(it) }
-                if (counted != null && days != null) {
-                    item(key = "lasts") {
-                        Column(Modifier.padding(vertical = 8.dp)) {
-                            TextMMD(
-                                text = context.resources.getQuantityString(R.plurals.lasts_about, days, days.toString(), Times.day(context, LocalDate.now().plusDays(days.toLong()))),
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            // Only to Datebook, and only while it is there: another calendar app
-                            // may crash on the event in its own process, out of our reach.
-                            if (datebook) OutlinedButtonMMD(
-                                onClick = {
-                                    // Nothing in this hand-off may take the page down: every step is
-                                    // caught, the form is saved first, and if Datebook does not open
-                                    // it is said so in words with the date copied instead.
-                                    val on = LocalDate.now().plusDays(maxOf(0, days - 3).toLong())
-                                    val title = context.getString(R.string.refill_event_title, counted.name)
-                                    val text = context.resources.getQuantityString(R.plurals.refill_event_text, counted.left ?: 0, (counted.left ?: 0).toString(), Times.day(context, LocalDate.now()))
-                                    runCatching { save() }
-                                    val handed = runCatching {
-                                        // A plain timed event, 09:00 for half an hour.
-                                        val begin = on.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                                        // The medicine's number, saved just above, so the event can lead back to it.
-                                        val linked = original?.id ?: savedId
-                                        context.startActivity(
-                                            Datebook.request()
-                                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                                .putExtra(CalendarContract.Events.TITLE, title)
-                                                .putExtra(CalendarContract.Events.DESCRIPTION, text)
-                                                .putExtra(CalendarContract.Events.EVENT_LOCATION, "")
-                                                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin)
-                                                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, begin + 30 * 60_000L)
-                                                .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, false)
-                                                .let { if (linked > 0) MedicineLink.put(context, it, linked) else it },
-                                        )
-                                    }.isSuccess
-                                    if (!handed) {
-                                        copyRefillDate(context, title, Times.day(context, on))
-                                        notice = context.getString(R.string.datebook_failed)
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
-                            ) { TextMMD(text = stringResource(R.string.refill_to_calendar), style = MaterialTheme.typography.bodySmall) }
-                            if (datebook) Spacer(Modifier.height(8.dp))
-                            // The way that cannot fail, and the way without Datebook: the date
-                            // is copied, to paste into a note or any calendar by hand.
-                            OutlinedButtonMMD(
-                                onClick = {
-                                    val on = LocalDate.now().plusDays(maxOf(0, days - 3).toLong())
-                                    copyRefillDate(context, context.getString(R.string.refill_event_title, counted.name), Times.day(context, on))
-                                    notice = context.getString(R.string.refill_date_copied)
-                                },
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
-                            ) { TextMMD(text = stringResource(R.string.refill_copy_date), style = MaterialTheme.typography.bodySmall) }
-                        }
-                    }
+            item(key = "rule") { DottedRule(Modifier.padding(top = 8.dp), start = 0.dp) }
+            if (d.kind == Kind.TIMES) {
+                item(key = "row:days") {
+                    OpenRow(stringResource(R.string.edit_days), daysSummary(d)) { show(DAYS) }
+                    DottedRule(start = 0.dp)
                 }
             }
-
-            whoSection(
-                key = PHARMACY,
-                heading = R.string.edit_pharmacy,
-                who = Pharmacy.of(d),
-                onChange = { d = Pharmacy.into(d, it) },
-                onChoose = { picking = PHARMACY; choose() },
-                textBody = { context.getString(R.string.pharmacy_text_body, d.toMedicine(base()).label) },
-                open = ::open,
-            )
-            whoSection(
-                key = DOCTOR,
-                heading = R.string.edit_doctor,
-                who = Doctor.of(d),
-                onChange = { d = Doctor.into(d, it) },
-                onChoose = { picking = DOCTOR; choose() },
-                textBody = { context.getString(R.string.doctor_text_body, d.toMedicine(base()).label) },
-                open = ::open,
-            )
-
-            item(key = "notes head") { Heading(stringResource(R.string.edit_notes)) }
-            item(key = "notes") {
-                Field(stringResource(R.string.edit_notes_label), d.notes, { d = d.copy(notes = it) }, hint = stringResource(R.string.edit_notes_hint), singleLine = false)
+            item(key = "row:supply") {
+                val counted = if (d.counting && d.problem() == null) d.toMedicine(base()) else null
+                OpenRow(stringResource(R.string.edit_supply), supplySummary(d, counted?.let { Plan.daysLeft(it) })) { show(SUPPLY) }
+                DottedRule(start = 0.dp)
+            }
+            item(key = "row:pharmacy") {
+                OpenRow(stringResource(R.string.edit_pharmacy), whoSummary(d.pharmacyName, d.pharmacyNumber)) { show(PHARMACY) }
+                DottedRule(start = 0.dp)
+            }
+            item(key = "row:doctor") {
+                OpenRow(stringResource(R.string.edit_doctor), whoSummary(d.doctorName, d.doctorNumber)) { show(DOCTOR) }
+                DottedRule(start = 0.dp)
+            }
+            item(key = "row:notes") {
+                OpenRow(stringResource(R.string.edit_notes), d.notes.trim().replace('\n', ' ').ifEmpty { stringResource(R.string.edit_none) }) { show(NOTES) }
+                DottedRule(start = 0.dp)
             }
 
             if (original != null && d.kind != Kind.NEEDED) {
@@ -433,6 +472,11 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
                 problem = null
             },
             onDismiss = { pickTime = null },
+            onRemove = if (i >= 0) {
+                { d = d.copy(times = d.times.filterIndexed { j, _ -> j != i }) }
+            } else {
+                null
+            },
         )
     }
     if (pickHoursFrom) {
@@ -443,6 +487,9 @@ fun EditScreen(id: Long, onDone: () -> Unit, leave: Int = 0) {
     }
 }
 
+private const val DAYS = "days"
+private const val SUPPLY = "supply"
+private const val NOTES = "notes"
 private const val PHARMACY = "pharmacy"
 private const val DOCTOR = "doctor"
 
@@ -462,20 +509,18 @@ private object Doctor {
 }
 
 /**
- * The pharmacy's or the doctor's part of the page: name and number, typed or chosen from
+ * The pharmacy's or the doctor's page: name and number, typed or chosen from
  * Contacts; Call and Text once there is a number; Open in Contacts when it came from there.
  * Typing over a chosen contact lets go of the entry it came from.
  */
 private fun LazyListScope.whoSection(
     key: String,
-    heading: Int,
     who: Who,
     onChange: (Who) -> Unit,
     onChoose: () -> Unit,
     textBody: () -> String,
     open: (Intent, Int) -> Unit,
 ) {
-    item(key = "$key head") { Heading(stringResource(heading)) }
     item(key = "$key name") {
         Field(stringResource(R.string.edit_pharmacy_name), who.name, { onChange(who.copy(name = it, contact = "")) })
     }
